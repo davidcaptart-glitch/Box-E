@@ -55,7 +55,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .float{position:absolute;z-index:2;background:var(--surface);border-radius:16px;padding:10px 13px;box-shadow:var(--sh-2);font-size:.84rem;font-weight:600;display:flex;align-items:center;gap:9px;animation:float 4s var(--ease) infinite}
 .float small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}
 .float .ico{width:32px;height:32px;border-radius:50%;background:var(--ambar);display:grid;place-items:center}
-.f1{left:-6%;top:24%}.f2{right:-4px;top:47%;animation-delay:1.3s}.f3{right:-4%;bottom:26%;animation-delay:2.4s}
+.f1{left:-6%;top:24%}.f2{right:-4px;top:47%;animation-delay:1.3s}.f3{right:-6%;bottom:16%;animation-delay:2.4s}
 @media (max-width:520px){.float{display:none}.stage{min-height:auto}}
 @keyframes rise{from{opacity:0;transform:translateY(30px) rotate(2deg)}}
 @keyframes float{50%{transform:translateY(-8px)}}

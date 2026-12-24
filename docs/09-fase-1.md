@@ -72,6 +72,7 @@ PW=/ruta/a/la/carpeta node pruebas/fase1/entreno.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/datos.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/pantalla-grande.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/iconos-y-pestanas.mjs
+PW=/ruta/a/la/carpeta node pruebas/fase1/landing.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/veinte-minutos.mjs
 ```
 
@@ -83,11 +84,12 @@ La última tarda 20 minutos: hace una sesión entera en tiempo real y sin conexi
 
 | Prueba | Resultado |
 |---|---|
-| Motor, datos y empaquetado | 136 comprobaciones, 0 fallos |
+| Motor, datos y empaquetado | 139 comprobaciones, 0 fallos |
 | Entreno: pausa, recarga a medias, salto, informe, pantalla de 320 px | 18 de 18 |
 | Datos: sin conexión, copia, copia dañada, restaurar | 11 de 11 |
 | Pantalla grande: elegir, pausar, taparla, cerrarla | 12 de 12 |
 | Dos pestañas abiertas a la vez | 2 de 2 |
+| Landing: descargar, pestañas, móvil de 320 px, sin conexión | 13 de 13 |
 | 20 minutos reales y sin conexión | 0,03 s de diferencia al final |
 
 La sesión de 20 minutos se hizo antes de los últimos retoques en la pantalla grande y las flechas. No cambiaron cómo se mide el tiempo.
@@ -98,7 +100,7 @@ Las pruebas encontraron tres fallos, ya corregidos: las flechas de girar apuntab
 
 ## Lo que falta para cerrar la fase
 
-En un Android y en un iPhone, con la app abierta desde una dirección `https`:
+En un Android y en un iPhone, instalada desde <https://davidcaptart-glitch.github.io/Box-E/landing/>:
 
 1. Una sesión de 20 minutos entera: ¿se oyen todas las campanas y las voces?
 2. ¿Sigue la pantalla encendida?
