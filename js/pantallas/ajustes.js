@@ -1,6 +1,7 @@
 /* Box-E · ajustes, copias, avisos de salud, privacidad y ayuda para la tele. Textos adaptados de Dominada. */
 import * as DB from "../datos/db.js";
 import { copia, leerCopia, estadoInicial, PREPARA } from "../datos/estado.js";
+import { carga, publicar, sobre } from "../datos/suite.js";
 import { prepararSonido, sonar } from "../medios/sonido.js";
 import { prepararVoz, decir, vozActual, alCambiarVoces } from "../medios/voz.js";
 import { A, VERSION_APP, esc, hoy, guardarEstado, pantalla, ir, aviso, conRaton } from "../comun.js";
@@ -18,6 +19,7 @@ export const vAjustes = () => `<header class="cab"><h1>Tus <em>ajustes</em></h1>
     <button class="btn" data-acc="exportar">Descargar copia de seguridad</button>
     <label class="btn">Restaurar una copia<input type="file" accept="application/json,.json" data-importar hidden></label>
     <button class="btn peligro" data-acc="borrar-todo">Borrar todo y empezar de cero</button></section>
+  <section><h2>Plato</h2><p class="nota">Box-E le cuenta a Plato, tu nutricionista, cuánto boxeas, para que tu comida lo tenga en cuenta. Si las dos apps están en este navegador, pasa solo. En otro móvil, o en iPhone con las apps instaladas, usa el archivo.</p><button class="btn" data-acc="exportar-plato">Descargar entrenos para Plato</button></section>
   <section class="enlaces"><a class="solo-web" href="landing/#instalar">Instalar Box-E</a><a href="#salud">Avisos de salud</a><a href="#privacidad">Privacidad</a></section>
   <p class="nota centro">Box-E · versión ${VERSION_APP}</p>`;
 
@@ -51,7 +53,7 @@ export const vPrivacidad = () => `<header class="cab"><p class="fecha">${volver(
     <h3>Cámara y micrófono</h3><p>Esta versión no los usa.</p>
     <h3>La voz</h3><p>La pone tu dispositivo. La app elige una que funcione sin conexión; si no hay ninguna en español, el navegador puede usar una por internet y enviarle la frase que va a decir. En Ajustes ves cuál se usa y puedes quitarla.</p>
     <h3>La pantalla grande</h3><p>Son dos ventanas del mismo navegador. Lo que se pasan no sale del equipo.</p>
-    <h3>Otras apps</h3><p>Box-E no lee ni escribe datos de otras apps en esta versión. Las que están en la misma dirección web que Box-E podrían, por cómo funcionan los navegadores, leer lo que guarda.</p>
+    <h3>Otras apps</h3><p>Box-E deja en este navegador un resumen de tus entrenos para Plato: día, tipo, minutos, asaltos e intensidad. Las molestias no van. También lee de Plato si tienes carrera o pierna fuerte cerca. Nada de eso sale del dispositivo, salvo que envíes tú el archivo. Las apps que están en la misma dirección web que Box-E podrían, por cómo funcionan los navegadores, leer lo que guarda.</p>
     <h3>Internet</h3><p>La app se conecta solo para descargarse y actualizarse. Está alojada en GitHub Pages, que, como cualquier web, ve la dirección IP desde la que entras.</p>
     <h3>Tus copias</h3><p>Las creas tú y decides dónde van. No están cifradas.</p></section>`;
 
@@ -62,10 +64,10 @@ export const vTele = () => `<header class="cab"><p class="fecha"><a href="#ajust
     <h3>Con el móvil</h3><p>Comparte la pantalla con la tele (Smart View o Enviar pantalla en Android, Duplicar pantalla en iPhone) y gira el móvil: la vista se adapta a lo ancho. Se controla desde el móvil.</p>
     <h3>En la propia tele</h3><p>Si tu tele tiene navegador, abre Box-E en él. Los entrenos que hagas ahí se guardan en la tele, no en el móvil.</p></section>`;
 
-async function descargar(datos, nombre) {
+async function descargar(datos, nombre, titulo = "Copia de Box-E") {
   const archivo = new File([JSON.stringify(datos, null, 1)], nombre, { type: "application/json" });
   if (!conRaton() && navigator.canShare?.({ files: [archivo] })) {
-    try { return await navigator.share({ files: [archivo], title: "Copia de Box-E" }); } catch (e) { if (e.name === "AbortError") return; }
+    try { return await navigator.share({ files: [archivo], title: titulo }); } catch (e) { if (e.name === "AbortError") return; }
   }
   const url = URL.createObjectURL(archivo);
   Object.assign(document.createElement("a"), { href: url, download: nombre }).click();
@@ -86,5 +88,6 @@ export const accionesAjustes = {
   config: el => { const { campo, valor } = el.dataset; A.estado.config[campo] = JSON.parse(valor); guardarEstado(); const y = scrollY; pantalla.pintar(); scrollTo(0, y); [...document.querySelectorAll(`[data-campo="${campo}"]`)].find(b => b.dataset.valor === valor)?.focus(); },
   probar: () => { prepararSonido(); prepararVoz(); setTimeout(() => decir(A.estado.config.voz === "nada" ? "" : "Asalto uno. Manos arriba.", { espera: sonar("campana1", A.estado.config.campana) }), 150); },
   exportar: async () => descargar(copia(A.estado, await DB.sesiones(), VERSION_APP, new Date().toISOString()), `boxe-copia-${hoy()}.json`),
-  "borrar-todo": async () => { if (!confirm("Se borrarán tus ajustes y todos tus entrenos de este dispositivo. No se puede deshacer. ¿Seguir?")) return; await DB.borrarTodo(); location.hash = ""; location.reload(); }
+  "exportar-plato": () => descargar(sobre(carga(A.sesiones, hoy()), VERSION_APP, hoy(), new Date().toISOString()), `boxe-entrenos-${hoy()}.json`, "Entrenos de Box-E"),
+  "borrar-todo": async () => { if (!confirm("Se borrarán tus ajustes y todos tus entrenos de este dispositivo. No se puede deshacer. ¿Seguir?")) return; await DB.borrarTodo(); await publicar(null, [], VERSION_APP, hoy()); location.hash = ""; location.reload(); }
 };

@@ -1,6 +1,6 @@
 # Box-E
 
-Entrena boxeo por asaltos, con voz y campana. Sin cuenta, sin servidor y sin conexión. Forma parte de la suite de PLATO.
+Entrena boxeo por asaltos, con voz y campana. Sin cuenta, sin servidor y sin conexión. Forma parte de la suite de PLATO: le cuenta tus entrenos y recibe un consejo si tienes carrera o pierna fuerte cerca.
 
 **[Descargar](https://davidcaptart-glitch.github.io/Box-E/landing/)** · **[Abrir la app](https://davidcaptart-glitch.github.io/Box-E/)**
 

@@ -1,6 +1,7 @@
 import * as E from "../js/datos/estado.js";
 import * as M from "../js/motor/linea.js";
 import * as F from "../js/datos/fechas.js";
+import * as S from "../js/datos/suite.js";
 import { elegirVoz } from "../js/medios/voz.js";
 
 export default ({ t, falla, cat }) => {
@@ -26,6 +27,19 @@ export default ({ t, falla, cat }) => {
   t("a medias dañado", [null, {}, { ...b }, { ...b, marcha: { t: 1, hechos: [] } }, { ...b, marcha, semilla: -1 }, { ...b, marcha, prepara: 11 }, { ...b, marcha, sesion: {} }, { ...b, marcha, sesion: { ...sesion, disciplina: "x" } }].every(x => E.abrirBorrador(x, cat) === null));
 
   t("semana", JSON.stringify(E.semana([hecha, { ...hecha, fecha: "2027-01-04" }], "2027-01-11")) === JSON.stringify({ sesiones: 1, asaltos: hecha.asaltos.length, minutos: Math.round(hecha.segundosTrabajo / 60) }));
+  /* Conexión con Plato */
+  const ses = (fecha, x = {}) => ({ ...hecha, fecha, segundosTotales: 1200, segundosTrabajo: 720, ...x }), h = "2027-01-14";
+  const c = S.carga([ses(h, { sensacion: "duro", molestias: true, disciplina: "saco" }), ses("2027-01-10"), ses("2026-12-01"), ses("2027-01-13", { segundosTotales: 40 })], h);
+  t("plato: las cuatro semanas, en orden y sin lo que no llega al minuto", c.map(x => x.fecha).join() === "2027-01-10,2027-01-14");
+  t("plato: tipo, minutos e intensidad", c[1].tipo === "saco" && c[1].minutos === 20 && c[1].minutosTrabajo === 12 && c[1].intensidad === "dura" && c[1].estado === "realizada");
+  t("plato: ni molestias ni sensación", !/molestia|sensacion|duro/.test(JSON.stringify(c)));
+  const con3 = (...is) => S.intensidadDe({ sensacion: null, asaltos: is.map(intensidad => ({ intensidad })) });
+  t("plato: intensidad por los asaltos", con3("suave", "suave") === "suave" && con3("suave", "dura") === "dura" && con3("suave", "media", "dura") === "media" && con3(undefined) === "media");
+  const sem = S.leerSemana({ esquema: "plato.semana.v1", datos: [{ fecha: h, carrera: "no", evita_pierna: true }, { fecha: "2027-01-15", carrera: "larga", evita_pierna: true }, { fecha: "ayer" }, null] });
+  t("plato: lee la semana y descarta lo raro", Object.keys(sem).length === 2 && Object.keys(S.leerSemana({ esquema: "otra", datos: [] })).length === 0);
+  t("plato: aconseja antes y el día de la tirada larga", /Mañana tienes tirada larga/.test(S.consejo(sem, h)) && /Hoy tienes tirada larga/.test(S.consejo(sem, "2027-01-15")));
+  t("plato: avisa tras pierna fuerte, y si no hay nada, calla", /pierna fuerte/.test(S.consejo({ "2027-01-13": { piernaDura: true } }, h)) && S.consejo({}, h) === null);
+
   t("lunes", F.lunesDe("2027-01-17") === "2027-01-11" && F.lunesDe("2027-01-11") === "2027-01-11" && F.lunesDe("2027-01-01") === "2026-12-28");
   t("fechas", F.esFecha("2028-02-29") && !F.esFecha("2027-02-29") && !F.esFecha("2027-1-1"));
   const v = (lang, localService) => ({ lang, localService });

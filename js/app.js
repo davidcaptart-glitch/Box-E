@@ -1,7 +1,8 @@
 /* Box-E · arranque, rutas y eventos. Cada pantalla está en su archivo. */
 import * as DB from "./datos/db.js";
 import { abrirEstado, abrirBorrador } from "./datos/estado.js";
-import { A, pantalla } from "./comun.js";
+import { publicar, semana } from "./datos/suite.js";
+import { A, VERSION_APP, hoy, pantalla } from "./comun.js";
 import { vHoy, vLista, vSesion, vLibre, accionesHoy } from "./pantallas/hoy.js";
 import { vAsalto, alEntrar, alSalir, pedirMando, accionesAsalto } from "./pantallas/asalto.js";
 import { vTecnica } from "./pantallas/tecnica.js";
@@ -31,6 +32,7 @@ function pintar() {
   hash = location.hash;
   if (ruta === "asalto") alEntrar();
   if (ruta === "ajustes") alEntrarAjustes();
+  if (ruta !== "asalto") publicar(A.estado, A.sesiones, VERSION_APP, hoy());
 }
 pantalla.pintar = pintar;
 
@@ -40,6 +42,14 @@ document.addEventListener("change", ev => {
   if (ev.target.dataset.molestias) cambiarMolestias(ev.target);
 });
 addEventListener("hashchange", pintar);
+// Al volver de Plato puede haber otra semana. Solo se redibuja Hoy: lo demás no la usa.
+async function mirarPlato() {
+  const nueva = await semana();
+  if (JSON.stringify(nueva) === JSON.stringify(A.semana)) return;
+  A.semana = nueva;
+  if ((location.hash.slice(1) || "hoy") === "hoy" && A.estado) { const y = scrollY; pintar(); scrollTo(0, y); }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") mirarPlato(); });
 
 try {
   A.cat = await (await fetch("data/sesiones.json")).json();
@@ -47,6 +57,7 @@ try {
   A.borrador = A.estado ? abrirBorrador(await DB.leer("borrador"), A.cat) : null;
   A.sesiones = (await DB.sesiones()).sort((a, b) => (a.inicio < b.inicio ? 1 : -1));
   pintar();
+  mirarPlato();
 } catch (e) {
   console.error(e);
   $app.innerHTML = `<p class="centro">No se han podido abrir tus datos. Si navegas en modo privado, prueba en una ventana normal.</p><button class="btn" data-acc="recargar">Reintentar</button>`;

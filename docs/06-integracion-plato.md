@@ -1,6 +1,13 @@
 # 6 · Integración con PLATO
 
-Estado: **propuesta**. PLATO no se ha modificado.
+Estado: **hecha** en Box-E 4 y PLATO 2.1. Lo de abajo es el diseño original; esto es lo que quedó:
+
+- Box-E solo manda lo realizado, porque aún no tiene calendario. El código está en `js/datos/suite.js`.
+- PLATO guarda el boxeo como `boxeo` (tipo, minutos e intensidad) junto a `running` y `fuerza`, no como un `cardio` genérico: hoy ninguna otra app lo usaría.
+- Gasto: `(MET − 1) × peso × minutos totales ÷ 60`. Saco 5,8, y 7,0 si es duro. La sombra y los pies no tienen valor propio en el Compendio: se usan los de la calistenia (2,8 suave y 3,8 media) y 5,8 si es dura.
+- Hidratos: desde 40 minutos y sin ser suave cuenta como una carrera suave; si no, como un día de fuerza.
+- Garmin: PLATO lee ya el boxeo del CSV y sustituye al de Box-E ese día, así que no se suma dos veces.
+- De la semana común, Box-E enseña un consejo en Hoy. No cambia ningún entreno.
 
 ## Conclusión
 

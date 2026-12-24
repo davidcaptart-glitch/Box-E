@@ -5,6 +5,7 @@ import { titulo, objetivo } from "../motor/guion.js";
 import { TRABAJOS } from "../motor/ordenes.js";
 import { DISCIPLINAS, semana } from "../datos/estado.js";
 import { lunesDe } from "../datos/fechas.js";
+import { consejo } from "../datos/suite.js";
 import { reloj, gestosDe } from "./cuadro.js";
 import { figura } from "./figura.js";
 import { A, esc, hoy, fechaLarga, minutos, cuantos, conRaton, guardarEstado, pantalla } from "../comun.js";
@@ -17,8 +18,9 @@ const resumenDe = s => `${cuantos(asaltosDe(s).length, "asalto")} · ${minutos(M
 const botonTele = () => (conRaton() ? `<button class="btn" data-acc="tele">Abrir pantalla grande</button>` : `<a class="btn texto" href="#tele">Verlo en la tele</a>`);
 
 export function vHoy() {
-  const ultima = A.sesiones[0], s = (ultima && A.cat.sesiones.find(x => x.id === ultima.plan)) || A.cat.sesiones[0], w = semana(A.sesiones, lunesDe(hoy()));
+  const ultima = A.sesiones[0], s = (ultima && A.cat.sesiones.find(x => x.id === ultima.plan)) || A.cat.sesiones[0], w = semana(A.sesiones, lunesDe(hoy())), plato = consejo(A.semana, hoy());
   return `<header class="cab"><p class="fecha">${esc(fechaLarga(hoy()))}</p><h1>¿Qué <em>entrenamos?</em></h1></header>
+    ${plato ? `<section class="tarjeta" id="plato"><p class="cad">De Plato</p><p>${esc(plato)}</p></section>` : ""}
     ${A.borrador ? `<section class="tarjeta"><p class="cad">A medias</p><h2>${esc(A.borrador.sesion.nombre)}</h2><p class="sub">¿Seguimos donde lo dejaste?</p>
         <button class="btn principal" data-acc="retomar">Seguir</button><button class="btn texto" data-acc="cerrar-medias">Terminarla así</button></section>`
     : `<section class="tarjeta"><p class="cad">${ultima ? "Como la última vez" : "Para empezar"}</p><h2>${esc(s.nombre)}</h2><p class="sub">${resumenDe(s)}</p>
