@@ -50,7 +50,8 @@ export function compilar(sesion, { prepara = 10, consejos = {}, ordenes = {}, se
       const frases = guiadas.length ? [] : consejos[tr.objetivo] || [];
       for (let s = PRIMER_CONSEJO; frases.length && s <= tr.segundos - SIN_CONSEJO_AL_FINAL; s += CADA_CONSEJO) {
         const k = usados[tr.objetivo] = (usados[tr.objetivo] ?? -1) + 1;   // sigue donde lo dejó el asalto anterior
-        hitos.push({ en: inicio + s * 1000, tipo: "consejo", i, texto: frases[k % frases.length] });
+        const f = frases[k % frases.length];   // una frase suelta, o { texto, gestos } si tiene muestra
+        hitos.push({ en: inicio + s * 1000, tipo: "consejo", i, ...(typeof f === "string" ? { texto: f } : f) });
       }
       if (tr.segundos >= 30) hitos.push({ en: fin - 10000, tipo: "faltan", i, s: 10 });
     } else if (lista[i + 1]?.tipo === "asalto") {

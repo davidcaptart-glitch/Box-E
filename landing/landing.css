@@ -126,13 +126,11 @@ footer .logo{font-size:1.15rem;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* Muestras de la app */
-.icono{display:block;width:100px;height:100px;margin:0 auto;fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-.icono .lleno{fill:var(--accent);stroke:none}
+.figura{display:block;width:100%;aspect-ratio:3/2;border-radius:12px;background:var(--ink)}
 .demo{height:100%;display:flex;flex-direction:column;align-items:center;padding:48px 16px 16px;background:var(--ink);color:#fff;text-align:center;font-weight:650}
 .demo .fila{align-self:stretch;display:flex;justify-content:space-between;align-items:center}
 .puntos{display:flex;gap:5px} .puntos i{width:9px;height:9px;border-radius:50%;border:2px solid #AEB5BF} .puntos .on{background:var(--ambar);border-color:var(--ambar)}
 .reloj{font-size:6.2rem;font-weight:700;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:12px 0}
-.demo .icono,.tele .icono{stroke:var(--ambar)} .demo .icono .lleno,.tele .icono .lleno{fill:var(--ambar)}
 .orden{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:1.55rem;line-height:1.1;letter-spacing:-.025em;animation:orden .25s var(--ease)}
 @keyframes orden{from{opacity:0;transform:scale(.94)}}
 .guardia{display:flex;align-items:center;gap:10px;font-size:.95rem;font-weight:550;margin-bottom:14px}
@@ -141,7 +139,7 @@ footer .logo{font-size:1.15rem;color:var(--ink)}
 .sala{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center} .sala .shead{margin:0}
 .tele{background:var(--ink);color:#fff;border:10px solid #2B3038;border-radius:22px;box-shadow:var(--sh-3);aspect-ratio:16/9;padding:3% 4%;display:grid;grid-template:auto 1fr/1.1fr 1fr;align-items:center;text-align:center;font-weight:650;min-width:0;container-type:inline-size}
 .tele .fila{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:4.4cqw}
-.tele .reloj{font-size:21cqw;margin:0} .tele .orden{font-size:4.8cqw;gap:2cqw} .tele .icono{width:19cqw;height:19cqw}
+.tele .reloj{font-size:21cqw;margin:0} .tele .orden{font-size:4.8cqw;gap:2cqw}
 .sala ul{padding-left:20px;color:var(--ink-2);margin:16px 0 0} .sala li{margin:8px 0}
 @media (max-width:860px){.sala{grid-template-columns:minmax(0,1fr)}.sala .tele{order:2}}
 .junto{white-space:nowrap}

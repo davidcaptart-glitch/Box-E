@@ -19,7 +19,9 @@
 .cu-grande { font-size: clamp(30px, 10.5cqmin, 96px); line-height: 1.05; font-weight: 650; letter-spacing: -.025em; text-wrap: balance; }
 .cu-nota { font-size: clamp(22px, 5.6cqmin, 56px); line-height: 1.25; margin-top: .5em !important; text-wrap: balance; }
 .cu-orden { display: flex; flex-direction: column; align-items: center; gap: 1.5cqh; }
-.icono { width: min(44cqw, 24cqh); aspect-ratio: 1; fill: none; stroke: var(--marca); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.cu-orden { width: 100%; height: 100%; justify-content: center; } .cu-orden .figura { flex: 1 1 0; min-height: 0; max-height: 62cqh; aspect-ratio: auto; border-radius: 16px; }
+.cu-que { display: flex; align-items: center; justify-content: center; gap: 4cqw; } .cu-que .cu-grande { text-align: left; }
+.icono { flex: none; width: min(22cqw, 14cqh); aspect-ratio: 1; fill: none; stroke: var(--marca); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .icono .lleno { fill: var(--marca); stroke: none; }
 .cu-abajo { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; font-size: clamp(17px, 3.8cqmin, 40px); font-weight: 550; line-height: 1.25; }
 .cu-abajo small { display: block; font-size: .75em; color: var(--suave); font-weight: 500; }
@@ -34,7 +36,7 @@
 /* A lo ancho: el reloj a un lado y qué hacer al otro */
 @container (min-aspect-ratio: 5/4) {
   .cu-reloj { font-size: min(21cqw, 50cqh); }
-  .cu-orden .icono { width: min(26cqw, 42cqh); }
+  .cu-que { gap: 2cqw; } .cu-que .icono { width: min(10cqw, 17cqh); }
   .cu-grande { font-size: clamp(22px, min(9.5cqh, 5cqw), 110px); }
 }
 @media (min-aspect-ratio: 5/4) {

@@ -11,6 +11,7 @@ Box-E ya se puede usar sin cámara: asaltos con campana y voz, pies guiados, pan
 | Motor de asaltos, con pausa, salto y sesión a medias | Real, probado |
 | 7 sesiones y sesión libre configurable | Real, probado |
 | Órdenes de pies, cambio de guardia, pivotes y giros | Real, probado. Los tiempos y el reparto son una propuesta sin revisar por un entrenador |
+| Animaciones de las 13 órdenes de pies y 7 golpes, en las dos guardias | Real, probado. **La técnica no la ha revisado un entrenador** |
 | Pantalla grande en una segunda ventana del mismo PC | Real, probado con dos ventanas en Chrome |
 | Campana, voz y vibración | El código se ejecuta y se comprobó qué frases se piden. **Nadie ha escuchado aún el resultado** |
 | Pantalla del móvil encendida | Programado, sin probar en un móvil |
@@ -27,6 +28,21 @@ En los asaltos de pies sale una orden cada 5, 7 o 9 segundos, según la intensid
 - Box-E lleva la cuenta de tu guardia: tras cada cambio dice y dibuja qué pie va delante. Cada asalto empieza en la tuya.
 
 No sabe si lo haces bien: sin cámara solo dirige.
+
+## Animaciones
+
+Son dibujos propios, sin vídeos. Una figura hace el movimiento y, a su derecha, se ven los pies desde arriba. En ámbar, lo que se mueve.
+
+- **Pies:** la figura se ve por detrás, para que su izquierda sea la tuya.
+- **Golpes:** se ve de lado, para distinguir el brazo. Son jab, directo, gancho, gancho de atrás, uppercut, uppercut de atrás y jab al cuerpo.
+- **Dónde salen:** en «Cómo se hace», antes de empezar, en los descansos, durante el asalto y en la pantalla grande.
+- Si el sistema pide menos movimiento, se ve una imagen fija de cada gesto.
+
+Los movimientos están en `js/boxeo/gestos.js` como posturas en 3D. Las pruebas comprueban que cada uno vaya hacia su lado, que salga el pie correcto, que los pies no se crucen y que brazos y piernas no se estiren más de lo posible. Eso no garantiza que la técnica sea buena.
+
+No hay animaciones de esquivas ni bloqueos: en los asaltos de defensa solo hay texto en esos consejos.
+
+![Muestra en la pantalla grande](../pruebas/capturas/fase1/62-tele-muestra.png)
 
 ## Pantalla grande
 
@@ -49,9 +65,10 @@ No sabe si lo haces bien: sin cámara solo dirige.
 
 ```
 js/motor/      linea (tiempo) · ordenes (pies) · plantillas (sesión libre) · guion (qué suena)
+js/boxeo/      gestos (los movimientos, en 3D)
 js/datos/      db · estado (validación y copias) · fechas
 js/medios/     sonido · voz · pantalla · canal (con la pantalla grande)
-js/pantallas/  hoy · asalto · cuadro · iconos · informe · ajustes
+js/pantallas/  hoy · asalto · cuadro · figura (dibuja los gestos) · tecnica · iconos · informe · ajustes
 js/app.js      arranque y rutas          js/grande.js   pantalla grande
 ```
 
@@ -73,6 +90,7 @@ PW=/ruta/a/la/carpeta node pruebas/fase1/datos.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/pantalla-grande.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/iconos-y-pestanas.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/landing.mjs
+PW=/ruta/a/la/carpeta node pruebas/fase1/movimientos.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/veinte-minutos.mjs
 ```
 
@@ -84,15 +102,16 @@ La última tarda 20 minutos: hace una sesión entera en tiempo real y sin conexi
 
 | Prueba | Resultado |
 |---|---|
-| Motor, datos y empaquetado | 139 comprobaciones, 0 fallos |
+| Motor, datos y empaquetado | 217 comprobaciones, 0 fallos |
 | Entreno: pausa, recarga a medias, salto, informe, pantalla de 320 px | 18 de 18 |
 | Datos: sin conexión, copia, copia dañada, restaurar | 11 de 11 |
 | Pantalla grande: elegir, pausar, taparla, cerrarla | 12 de 12 |
 | Dos pestañas abiertas a la vez | 2 de 2 |
 | Landing: descargar, pestañas, móvil de 320 px, sin conexión | 13 de 13 |
+| Animaciones: se mueven, caben de 320 a 1920 px, movimiento reducido | 18 de 18 |
 | 20 minutos reales y sin conexión | 0,03 s de diferencia al final |
 
-La sesión de 20 minutos se hizo antes de los últimos retoques en la pantalla grande y las flechas. No cambiaron cómo se mide el tiempo.
+La sesión de 20 minutos se hizo antes de añadir las animaciones y de los últimos retoques en la pantalla grande. No cambiaron cómo se mide el tiempo.
 
 Las pruebas encontraron tres fallos, ya corregidos: las flechas de girar apuntaban al lado contrario, una pestaña sin configurar se quedaba con el control de la tele, y al cerrar la tele con la app tapada a veces no se pausaba.
 
@@ -107,3 +126,6 @@ En un Android y en un iPhone, instalada desde <https://davidcaptart-glitch.githu
 3. Bloquear el móvil a mitad: al volver debe estar en pausa y decirlo.
 4. Modo avión: ¿abre y habla?
 5. Con música de otra app: ¿se oye la campana?
+6. ¿Van fluidas las animaciones y cuánta batería gastan?
+
+Y que un entrenador revise los 20 movimientos.

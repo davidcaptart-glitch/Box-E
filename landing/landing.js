@@ -1,13 +1,12 @@
-/* Página de presentación: órdenes de la app en movimiento, pestañas de instalación y botón de instalar. Adaptada de Dominada. */
-import { icono, pies } from "../js/pantallas/iconos.js";
-
-for (const el of document.querySelectorAll("[data-icono]")) el.innerHTML = icono(el.dataset.icono);
+/* Página de presentación: movimientos de la app en movimiento, pestañas de instalación y botón de instalar. Adaptada de Dominada. */
+import { pies } from "../js/pantallas/iconos.js";
+import { figura, animar } from "../js/pantallas/figura.js";
 
 // La muestra del móvil y de la tele: los mismos dibujos que usa la app
-const PASOS = [["izquierda", "Paso a la izquierda", 0], ["cambio", "Cambia. Derecha delante", 1], ["giro-d", "Pivota a la derecha", 1], ["vaiven", "Entra y sal", 1], ["cambio", "Cambia. Izquierda delante", 0], ["circulo-i", "Rodea hacia la izquierda", 0]];
-const orden = n => { const [dibujo, texto, derecha] = PASOS[n % PASOS.length];
-  document.querySelectorAll(".orden").forEach(el => { el.innerHTML = `${icono(dibujo)}<span>${texto}</span>`; el.style.animation = "none"; el.offsetWidth; el.style.animation = ""; });
-  document.querySelector(".guardia").innerHTML = `${pies(derecha ? "derecha" : "izquierda")}<span>${derecha ? "Derecha" : "Izquierda"} delante</span>`; };
+const PASOS = [["izquierda", "Paso a la izquierda", 0], ["cambia", "Cambia. Derecha delante", 1], ["pivota-d", "Pivota a la derecha", 1], ["entra-sal", "Entra y sal", 1], ["cambia", "Cambia. Izquierda delante", 0], ["circulo-i", "Rodea hacia la izquierda", 0]];
+const orden = n => { const [id, texto, derecha] = PASOS[n % PASOS.length];
+  document.querySelectorAll(".orden").forEach(el => { el.innerHTML = `${figura(id, (id === "cambia") !== !!derecha ? "derecha" : "izquierda")}<span>${texto}</span>`; el.style.animation = "none"; el.offsetWidth; el.style.animation = ""; });
+  document.querySelector(".guardia").innerHTML = `${pies(derecha ? "derecha" : "izquierda")}<span>${derecha ? "Derecha" : "Izquierda"} delante</span>`; animar(); };
 let queda = 134;
 orden(0);
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {

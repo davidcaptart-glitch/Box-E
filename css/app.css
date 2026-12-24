@@ -78,6 +78,11 @@ a { color: var(--acento); }
 
 @media (display-mode: standalone) { .solo-web { display: none !important; } }
 
+.figura { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; background: var(--tinta); }
+.ficha { background: var(--papel); border-radius: var(--radio); padding: 12px 12px 16px; margin: 12px 0; }
+.ficha h2, .ficha h3, .ficha p { margin: 12px 8px 0; } .ficha h2 { margin: 6px 8px 12px; } .ficha h3 + p { margin-top: 4px; color: var(--gris); }
+.rotulo { text-align: center; font-weight: 650; font-size: 18px; min-height: 1.5em; }
+
 #nav { position: fixed; z-index: 5; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 22px; background: var(--tinta); }
 #nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 92px; height: 52px; border-radius: 16px; color: #C9CED6; font-size: 12px; font-weight: 550; text-decoration: none; }
 #nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

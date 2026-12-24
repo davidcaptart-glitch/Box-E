@@ -24,7 +24,7 @@ for (const s of cat.sesiones) {
 }
 for (const d of ["sombra", "pies", "saco"]) t(`hay sesión de ${d}`, cat.sesiones.some(s => s.disciplina === d));
 t("la de 20 minutos dura 20 minutos", M.segundosDe(cat.sesiones[0]) === 1200);
-t("los consejos caben en un aliento", Object.values(cat.consejos).flat().every(c => c.length <= 50));
+t("los consejos caben en un aliento", Object.values(cat.consejos).flat().every(c => (c.texto ?? c).length <= 50));
 
 /* --- Validador --- */
 const s1 = tramos => ({ nombre: "x", tramos });

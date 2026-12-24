@@ -3,7 +3,7 @@ import * as DB from "./datos/db.js";
 import { deISO, hoyISO } from "./datos/fechas.js";
 export { esc } from "./pantallas/cuadro.js";
 
-export const VERSION_APP = 2;   // súbela junto a VERSION en sw.js en cada cambio
+export const VERSION_APP = 3;   // súbela junto a VERSION en sw.js en cada cambio
 export const A = { cat: null, estado: null, sesiones: [], borrador: null, informe: null };
 export const hoy = () => hoyISO();
 export const guardarEstado = () => DB.guardar("estado", A.estado);

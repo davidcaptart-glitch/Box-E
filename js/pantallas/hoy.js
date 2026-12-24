@@ -5,7 +5,8 @@ import { titulo, objetivo } from "../motor/guion.js";
 import { TRABAJOS } from "../motor/ordenes.js";
 import { DISCIPLINAS, semana } from "../datos/estado.js";
 import { lunesDe } from "../datos/fechas.js";
-import { reloj } from "./cuadro.js";
+import { reloj, gestosDe } from "./cuadro.js";
+import { figura } from "./figura.js";
 import { A, esc, hoy, fechaLarga, minutos, cuantos, conRaton, guardarEstado, pantalla } from "../comun.js";
 
 const DETALLE = { sombra: "Técnica y combinaciones, sin material", pies: "Pasos, cambio de guardia, pivotes y giros", saco: "Asaltos con campana y ritmo" };
@@ -22,7 +23,7 @@ export function vHoy() {
         <button class="btn principal" data-acc="retomar">Seguir</button><button class="btn texto" data-acc="cerrar-medias">Terminarla así</button></section>`
     : `<section class="tarjeta"><p class="cad">${ultima ? "Como la última vez" : "Para empezar"}</p><h2>${esc(s.nombre)}</h2><p class="sub">${resumenDe(s)}</p>
         <button class="btn principal" data-acc="empezar" data-id="${s.id}">Empezar</button><a class="btn texto" href="#sesion/${s.id}">Ver los asaltos</a></section>`}
-    <section class="accesos">${Object.entries(DISCIPLINAS).map(([id, n]) => `<a href="#lista/${id}"><span><b>${n}</b><small>${DETALLE[id]}</small></span><i aria-hidden="true">›</i></a>`).join("")}</section>
+    <section class="accesos">${Object.entries(DISCIPLINAS).map(([id, n]) => `<a href="#lista/${id}"><span><b>${n}</b><small>${DETALLE[id]}</small></span><i aria-hidden="true">›</i></a>`).join("")}<a href="#tecnica"><span><b>Cómo se hace</b><small>Cada paso y cada golpe, animados</small></span><i aria-hidden="true">›</i></a></section>
     ${w.sesiones ? `<h2>Esta semana</h2><ul class="cifras"><li><strong>${w.sesiones}</strong><span>${w.sesiones === 1 ? "sesión" : "sesiones"}</span></li><li><strong>${w.asaltos}</strong><span>${w.asaltos === 1 ? "asalto" : "asaltos"}</span></li><li><strong>${w.minutos}</strong><span>min de asalto</span></li></ul>` : ""}
     ${botonTele()}`;
 }
@@ -43,9 +44,11 @@ export function vSesion(id) {
   const s = buscar(id);
   if (!s || id === "libre") return vHoy();
   const guiada = s.tramos.some(t => t.ordenes);
+  const linea = M.compilar(s, A.cat), gestos = [...new Set(linea.tramos.flatMap(t => gestosDe(linea, t.i)))];
   return `<header class="cab"><p class="fecha"><a href="#lista/${s.disciplina}">← ${DISCIPLINAS[s.disciplina]}</a></p><h1>${esc(s.nombre)}</h1><p class="sub">${resumenDe(s)}</p></header>
     <button class="btn principal" data-acc="empezar" data-id="${s.id}">Empezar</button>
     ${guiada ? `<p class="nota">En los asaltos de pies, guardia y giros, la voz y la pantalla te dicen qué hacer cada pocos segundos. Cambian cada vez. Empiezas con ${A.estado.config.guardia === "izquierda" ? "la izquierda" : "la derecha"} delante.</p>` : ""}
+    ${gestos.length ? `<section class="ficha"><h2>Lo que vas a hacer</h2>${figura(gestos, A.estado.config.guardia, { lista: true })}<p class="rotulo" data-rotulo></p><a class="btn texto" href="#tecnica">Ver cada movimiento</a></section>` : ""}
     <section class="tarjeta">${tramosHTML(s)}</section>${botonTele()}`;
 }
 

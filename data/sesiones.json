@@ -76,19 +76,21 @@
   ],
   "consejos": {
     "tecnica": [
-      "Vuelve siempre a la guardia.",
-      "Barbilla abajo.",
-      "La otra mano, junto a la cara.",
-      "Gira la cadera con el golpe.",
-      "Codos cerca del cuerpo.",
-      "Suelta el aire al golpear."
+      {"texto": "Vuelve siempre a la guardia.", "gestos": ["jab"]},
+      {"texto": "Barbilla abajo.", "gestos": ["quieto"]},
+      {"texto": "La otra mano, junto a la cara.", "gestos": ["jab"]},
+      {"texto": "Gira la cadera con el golpe.", "gestos": ["directo"]},
+      {"texto": "Codos cerca del cuerpo.", "gestos": ["quieto"]},
+      {"texto": "Suelta el aire al golpear.", "gestos": ["jab", "directo"]}
     ],
     "combinaciones": [
-      "Jab y directo.",
-      "Jab, directo y gancho.",
-      "Doble jab y directo.",
-      "Acaba siempre en guardia.",
-      "Jab al cuerpo, directo a la cabeza."
+      {"texto": "Jab y directo.", "gestos": ["jab", "directo"]},
+      {"texto": "Jab, directo y gancho.", "gestos": ["jab", "directo", "gancho"]},
+      {"texto": "Doble jab y directo.", "gestos": ["jab", "jab", "directo"]},
+      {"texto": "Acaba siempre en guardia.", "gestos": ["jab", "directo"]},
+      {"texto": "Jab al cuerpo, directo a la cabeza.", "gestos": ["jab-cuerpo", "directo"]},
+      {"texto": "Jab y uppercut de atrás.", "gestos": ["jab", "uppercut-atras"]},
+      {"texto": "Uppercut y gancho de atrás.", "gestos": ["uppercut", "gancho-atras"]}
     ],
     "pies": [
       "Pasos cortos, sin cruzar los pies.",
@@ -100,28 +102,28 @@
     ],
     "velocidad": [
       "Rápido y suelto, sin apretar.",
-      "Recoge la mano tan rápido como sale.",
-      "Ráfaga corta y descansa.",
+      {"texto": "Recoge la mano tan rápido como sale.", "gestos": ["jab"]},
+      {"texto": "Ráfaga corta y descansa.", "gestos": ["jab", "directo", "jab", "directo"]},
       "Hombros relajados."
     ],
     "defensa": [
       "Esquiva a un lado y responde.",
-      "Manos arriba.",
+      {"texto": "Manos arriba.", "gestos": ["quieto"]},
       "Bloquea y contesta con el jab.",
       "Mueve la cabeza después de golpear.",
       "No pierdas de vista al rival."
     ],
     "ritmo": [
-      "Mantén el mismo ritmo.",
+      {"texto": "Mantén el mismo ritmo.", "gestos": ["jab", "directo"]},
       "Respira.",
       "No dejes de moverte.",
       "Manos arriba, aunque pesen."
     ],
     "potencia": [
-      "Pocos golpes y bien puestos.",
-      "La fuerza sale del suelo y la cadera.",
-      "Muñeca recta al impactar.",
-      "Recupera la guardia antes del siguiente."
+      {"texto": "Pocos golpes y bien puestos.", "gestos": ["directo", "gancho"]},
+      {"texto": "La fuerza sale del suelo y la cadera.", "gestos": ["rota", "directo"]},
+      {"texto": "Muñeca recta al impactar.", "gestos": ["directo"]},
+      {"texto": "Recupera la guardia antes del siguiente.", "gestos": ["gancho-atras"]}
     ],
     "guardia": [
       "Cambia de pie sin saltar alto.",

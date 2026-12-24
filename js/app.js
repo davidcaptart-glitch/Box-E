@@ -4,12 +4,14 @@ import { abrirEstado, abrirBorrador } from "./datos/estado.js";
 import { A, pantalla } from "./comun.js";
 import { vHoy, vLista, vSesion, vLibre, accionesHoy } from "./pantallas/hoy.js";
 import { vAsalto, alEntrar, alSalir, pedirMando, accionesAsalto } from "./pantallas/asalto.js";
+import { vTecnica } from "./pantallas/tecnica.js";
+import { animar } from "./pantallas/figura.js";
 import { vInforme, vProgreso, accionesInforme, cambiarMolestias } from "./pantallas/informe.js";
 import { vAjustes, vAlta, vSalud, vPrivacidad, vTele, alEntrarAjustes, accionesAjustes, importar } from "./pantallas/ajustes.js";
 
 const $app = document.getElementById("app"), $nav = document.getElementById("nav");
-const VISTAS = { alta: vAlta, hoy: vHoy, lista: vLista, sesion: vSesion, libre: vLibre, asalto: vAsalto, informe: vInforme, progreso: vProgreso, ajustes: vAjustes, salud: vSalud, privacidad: vPrivacidad, tele: vTele };
-const PESTANA = { lista: "hoy", sesion: "hoy", libre: "hoy", informe: "progreso", salud: "ajustes", privacidad: "ajustes", tele: "ajustes" };
+const VISTAS = { alta: vAlta, hoy: vHoy, lista: vLista, sesion: vSesion, libre: vLibre, tecnica: vTecnica, asalto: vAsalto, informe: vInforme, progreso: vProgreso, ajustes: vAjustes, salud: vSalud, privacidad: vPrivacidad, tele: vTele };
+const PESTANA = { lista: "hoy", sesion: "hoy", libre: "hoy", tecnica: "hoy", informe: "progreso", salud: "ajustes", privacidad: "ajustes", tele: "ajustes" };
 const ACCIONES = { ...accionesHoy, ...accionesAsalto, ...accionesInforme, ...accionesAjustes, recargar: () => location.reload() };
 let anterior = "", hash = null;
 
@@ -23,6 +25,7 @@ function pintar() {
   $nav.hidden = !A.estado || ruta === "asalto";
   $nav.querySelectorAll("a").forEach(a => { const on = a.hash === "#" + (PESTANA[ruta] || ruta); a.classList.toggle("activo", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   $app.innerHTML = VISTAS[ruta](param);
+  animar($app);
   $app.classList.toggle("entra", ruta !== "asalto" && location.hash !== hash);
   if (location.hash !== hash) scrollTo(0, 0);
   hash = location.hash;

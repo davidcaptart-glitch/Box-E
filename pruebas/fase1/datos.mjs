@@ -1,8 +1,8 @@
 import { montar, entrar, db, S } from "./base.mjs"; import { readFileSync, writeFileSync } from "node:fs";
 const m = await montar(4512), { t, ctx } = m, p = await ctx.newPage(); let dice = []; p.on("dialog", d => { dice.push(d.message()); d.accept(); });
 await entrar(p, m.url); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);
-await p.evaluate(() => caches.open("dominada-9")); await p.evaluate(async () => { const c = await caches.open("boxe-2"); await c.delete("js/app.js"); });
-await p.reload(); await p.waitForTimeout(800); t("repone lo que falte en la caché", await p.evaluate(async () => !!(await (await caches.open("boxe-2")).match("js/app.js")))); t("no toca la de otra app", await p.evaluate(() => caches.has("dominada-9")));
+await p.evaluate(() => caches.open("dominada-9")); await p.evaluate(async () => { const c = await caches.open("boxe-3"); await c.delete("js/app.js"); });
+await p.reload(); await p.waitForTimeout(800); t("repone lo que falte en la caché", await p.evaluate(async () => !!(await (await caches.open("boxe-3")).match("js/app.js")))); t("no toca la de otra app", await p.evaluate(() => caches.has("dominada-9")));
 m.matar(); await p.waitForTimeout(300);
 await p.goto(m.url + "#hoy"); await p.reload(); t("sin conexión abre", await p.isVisible("text=¿Qué entrenamos?"));
 await p.goto(m.url + "#sesion/sombra-10"); await p.click("text=Empezar"); await p.waitForSelector(".cu-reloj"); await p.waitForTimeout(900);
