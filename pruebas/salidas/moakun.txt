@@ -1,0 +1,3 @@
+MOAKUN rojo.mp4 fotogramas 390 con cuerpo 386 ms mediana 35.3 p95 46.5 golpes 4 [(1.13, 'right', 'straight', 'head'), (8.07, 'left', 'hook', 'body'), (10.67, 'left', 'uppercut', 'head'), (11.47, 'right', 'hook', 'head')]
+MOAKUN session001.mp4 fotogramas 164 con cuerpo 164 ms mediana 36.0 p95 45.6 golpes 0 []
+MOAKUN session2_labels.csv.mp4 fotogramas 138 con cuerpo 138 ms mediana 36.6 p95 52.9 golpes 0 []

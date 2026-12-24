@@ -1,0 +1,4 @@
+# Capturas de apps de terceros: no se redistribuyen
+pruebas/capturas/*.png
+# Esta sí: Corner es MIT
+!pruebas/capturas/flujo-corner-23s.png

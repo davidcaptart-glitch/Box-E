@@ -1,0 +1,17 @@
+import { montar, entrar, db, S } from "./base.mjs"; import { readFileSync, writeFileSync } from "node:fs";
+const m = await montar(4512), { t, ctx } = m, p = await ctx.newPage(); let dice = []; p.on("dialog", d => { dice.push(d.message()); d.accept(); });
+await entrar(p, m.url); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);
+await p.evaluate(() => caches.open("dominada-9")); await p.evaluate(async () => { const c = await caches.open("boxe-2"); await c.delete("js/app.js"); });
+await p.reload(); await p.waitForTimeout(800); t("repone lo que falte en la caché", await p.evaluate(async () => !!(await (await caches.open("boxe-2")).match("js/app.js")))); t("no toca la de otra app", await p.evaluate(() => caches.has("dominada-9")));
+m.matar(); await p.waitForTimeout(300);
+await p.goto(m.url + "#hoy"); await p.reload(); t("sin conexión abre", await p.isVisible("text=¿Qué entrenamos?"));
+await p.goto(m.url + "#sesion/sombra-10"); await p.click("text=Empezar"); await p.waitForSelector(".cu-reloj"); await p.waitForTimeout(900);
+for (let i = 0; i < 2; i++) await p.keyboard.press("ArrowRight"); await p.waitForTimeout(6500); await p.click("text=Pausa"); await p.click("text=Terminar"); await p.waitForSelector("text=Sesión guardada"); t("sin conexión entrena y guarda", (await db(p)).sesiones.length === 1);
+const p2 = await ctx.newPage(); await p2.goto(m.url + "pantalla.html"); await p2.waitForSelector("text=¿Qué entrenamos?"); t("pantalla grande sin conexión", true); await p2.close();
+await p.goto(m.url + "#sesion/sombra-10"); await p.click("text=Empezar"); await p.waitForTimeout(500); await p.click("text=Pausa"); await p.click("text=Terminar"); await p.waitForSelector("text=Como la última vez"); let d = await db(p); t("sin asaltos no guarda", d.sesiones.length === 1 && !d.borrador);
+await p.setViewportSize({ width: 1280, height: 800 }); await p.goto(m.url + "#ajustes"); await p.click("text=Derecha delante"); await p.screenshot({ path: `${S}/cap/30-ajustes-pc.png` });
+const [baja] = await Promise.all([p.waitForEvent("download"), p.click("text=Descargar copia")]); const f = S + "/copia.json"; await baja.saveAs(f); t("copia descargada", JSON.parse(readFileSync(f)).sesiones.length === 1 && /boxe-copia-\d{4}/.test(baja.suggestedFilename()));
+dice = []; writeFileSync(S + "/mala.json", readFileSync(f, "utf8").replace('"n": 1', '"n": 99')); await p.setInputFiles("[data-importar]", S + "/mala.json"); await p.waitForTimeout(300); t("copia mala: avisa y no toca", /dañada/.test(dice[0]) && (await db(p)).sesiones.length === 1, dice);
+writeFileSync(S + "/txt.json", "hola"); dice = []; await p.setInputFiles("[data-importar]", S + "/txt.json"); await p.waitForTimeout(300); t("archivo cualquiera", /no es una copia/.test(dice[0]), dice);
+await p.click("text=Borrar todo"); await p.waitForSelector("text=Entendido"); await p.click("text=Entendido"); await p.goto(m.url + "#ajustes"); await p.setInputFiles("[data-importar]", f); await p.waitForTimeout(1200); d = await db(p); t("restaura", d.sesiones.length === 1 && d.estado.config.guardia === "derecha", JSON.stringify(d.estado));
+await m.fin();

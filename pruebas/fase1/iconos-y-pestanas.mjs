@@ -1,0 +1,6 @@
+import { montar, S } from "./base.mjs"; const m = await montar(4514); const { ctx, t } = m, p = await ctx.newPage(); await p.setViewportSize({ width: 1100, height: 400 }); await p.goto(m.url);
+await p.evaluate(async () => { const { icono } = await import("./js/pantallas/iconos.js"), c = await (await fetch("data/sesiones.json")).json(); const o = new Map(Object.values(c.ordenes).flat().map(x => [x.id, x]));
+ document.body.innerHTML = `<div class="cuadro" data-tipo="asalto" style="display:flex;flex-wrap:wrap;height:400px;container-type:normal">${[...o.values()].map(x => `<div style="width:140px;text-align:center"><div style="width:100px;margin:auto">${icono(x.icono).replace('class="icono"', 'class="icono" style="width:90px"')}</div>${x.texto}</div>`).join("")}</div>`; });
+await p.screenshot({ path: S + "/cap/50-iconos.png" });
+const p1 = await ctx.newPage(), p2 = await ctx.newPage(); await p1.goto(m.url); await p1.click("text=Entendido"); await p2.goto(m.url); await p2.waitForSelector("text=Para empezar"); const g = await ctx.newPage(); await g.goto(m.url + "pantalla.html"); await g.click("text=Sombra corta"); await g.waitForSelector(".cu-reloj"); await g.waitForTimeout(500);
+t("dos pestañas: solo una empieza", (await Promise.all([p1, p2].map(x => x.isVisible("#cuadro")))).filter(Boolean).length === 1); await m.fin();

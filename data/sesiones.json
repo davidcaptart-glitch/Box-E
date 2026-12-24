@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "sesiones": [
+    { "id": "sombra-20", "nombre": "Sombra en 20 minutos", "disciplina": "sombra", "tramos": [
+      {"tipo": "calentamiento", "segundos": 180},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "tecnica", "intensidad": "suave"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "combinaciones", "intensidad": "media"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "pies", "intensidad": "media", "ordenes": "mezcla"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "velocidad", "intensidad": "dura"},
+      {"tipo": "vuelta_calma", "segundos": 120} ] },
+    { "id": "sombra-10", "nombre": "Sombra corta", "disciplina": "sombra", "tramos": [
+      {"tipo": "calentamiento", "segundos": 120},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "tecnica", "intensidad": "suave"},
+      {"tipo": "descanso", "segundos": 30},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "combinaciones", "intensidad": "media"},
+      {"tipo": "descanso", "segundos": 30},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "defensa", "intensidad": "media"},
+      {"tipo": "vuelta_calma", "segundos": 60} ] },
+    { "id": "pies-15", "nombre": "Pies ligeros", "disciplina": "pies", "tramos": [
+      {"tipo": "calentamiento", "segundos": 180},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "pies", "intensidad": "suave", "ordenes": "pasos"},
+      {"tipo": "descanso", "segundos": 40},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "pies", "intensidad": "media", "ordenes": "pasos"},
+      {"tipo": "descanso", "segundos": 40},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "giros", "intensidad": "media", "ordenes": "giros"},
+      {"tipo": "descanso", "segundos": 40},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "pies", "intensidad": "media", "ordenes": "mezcla"},
+      {"tipo": "vuelta_calma", "segundos": 120} ] },
+    { "id": "guardia-16", "nombre": "Cambio de guardia", "disciplina": "pies", "tramos": [
+      {"tipo": "calentamiento", "segundos": 180},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "guardia", "intensidad": "suave", "ordenes": "guardia"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "guardia", "intensidad": "media", "ordenes": "guardia"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "pies", "intensidad": "media", "ordenes": "mezcla"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "guardia", "intensidad": "media", "ordenes": "guardia"},
+      {"tipo": "vuelta_calma", "segundos": 120} ] },
+    { "id": "giros-16", "nombre": "Pivotes y giros", "disciplina": "pies", "tramos": [
+      {"tipo": "calentamiento", "segundos": 180},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "giros", "intensidad": "suave", "ordenes": "giros"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "giros", "intensidad": "media", "ordenes": "giros"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "pies", "intensidad": "media", "ordenes": "mezcla"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 120, "objetivo": "giros", "intensidad": "media", "ordenes": "giros"},
+      {"tipo": "vuelta_calma", "segundos": 120} ] },
+    { "id": "pies-25", "nombre": "Pies completo", "disciplina": "pies", "tramos": [
+      {"tipo": "calentamiento", "segundos": 240},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "pies", "intensidad": "suave", "ordenes": "pasos"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "guardia", "intensidad": "media", "ordenes": "guardia"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "giros", "intensidad": "media", "ordenes": "giros"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "pies", "intensidad": "media", "ordenes": "mezcla"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "pies", "intensidad": "dura", "ordenes": "mezcla"},
+      {"tipo": "vuelta_calma", "segundos": 120} ] },
+    { "id": "saco-24", "nombre": "Saco, cinco asaltos", "disciplina": "saco", "tramos": [
+      {"tipo": "calentamiento", "segundos": 180},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "tecnica", "intensidad": "suave"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "combinaciones", "intensidad": "media"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "ritmo", "intensidad": "media"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "potencia", "intensidad": "dura"},
+      {"tipo": "descanso", "segundos": 60},
+      {"tipo": "asalto", "segundos": 180, "objetivo": "ritmo", "intensidad": "media"},
+      {"tipo": "vuelta_calma", "segundos": 120} ] }
+  ],
+  "consejos": {
+    "tecnica": [
+      "Vuelve siempre a la guardia.",
+      "Barbilla abajo.",
+      "La otra mano, junto a la cara.",
+      "Gira la cadera con el golpe.",
+      "Codos cerca del cuerpo.",
+      "Suelta el aire al golpear."
+    ],
+    "combinaciones": [
+      "Jab y directo.",
+      "Jab, directo y gancho.",
+      "Doble jab y directo.",
+      "Acaba siempre en guardia.",
+      "Jab al cuerpo, directo a la cabeza."
+    ],
+    "pies": [
+      "Pasos cortos, sin cruzar los pies.",
+      "Mueve primero el pie que va hacia ese lado.",
+      "Cambia de dirección.",
+      "Pivota y sal.",
+      "Entra, golpea y sal.",
+      "Rodillas flexionadas."
+    ],
+    "velocidad": [
+      "Rápido y suelto, sin apretar.",
+      "Recoge la mano tan rápido como sale.",
+      "Ráfaga corta y descansa.",
+      "Hombros relajados."
+    ],
+    "defensa": [
+      "Esquiva a un lado y responde.",
+      "Manos arriba.",
+      "Bloquea y contesta con el jab.",
+      "Mueve la cabeza después de golpear.",
+      "No pierdas de vista al rival."
+    ],
+    "ritmo": [
+      "Mantén el mismo ritmo.",
+      "Respira.",
+      "No dejes de moverte.",
+      "Manos arriba, aunque pesen."
+    ],
+    "potencia": [
+      "Pocos golpes y bien puestos.",
+      "La fuerza sale del suelo y la cadera.",
+      "Muñeca recta al impactar.",
+      "Recupera la guardia antes del siguiente."
+    ],
+    "guardia": [
+      "Cambia de pie sin saltar alto.",
+      "Al cambiar, manos arriba.",
+      "Mismo ancho de pies en las dos guardias."
+    ],
+    "giros": [
+      "Pivota sobre la punta del pie.",
+      "Gira cadera y hombros juntos.",
+      "Acaba el giro en guardia."
+    ]
+  },
+  "ordenes": {
+    "pasos": [
+      {"id": "adelante", "texto": "Paso adelante", "icono": "arriba", "y": 1},
+      {"id": "atras", "texto": "Paso atrás", "icono": "abajo", "y": -1},
+      {"id": "izquierda", "texto": "Paso a la izquierda", "icono": "izquierda", "x": -1},
+      {"id": "derecha", "texto": "Paso a la derecha", "icono": "derecha", "x": 1},
+      {"id": "entra-sal", "texto": "Entra y sal", "icono": "vaiven"},
+      {"id": "angulo", "texto": "Sal en diagonal y vuelve", "icono": "diagonal"},
+      {"id": "quieto", "texto": "Quieto, en guardia", "icono": "quieto"}
+    ],
+    "guardia": [
+      {"id": "cambia", "texto": "Cambia de guardia", "icono": "cambio", "cambia": true, "peso": 4},
+      {"id": "adelante", "texto": "Paso adelante", "icono": "arriba", "y": 1},
+      {"id": "atras", "texto": "Paso atrás", "icono": "abajo", "y": -1},
+      {"id": "izquierda", "texto": "Paso a la izquierda", "icono": "izquierda", "x": -1},
+      {"id": "derecha", "texto": "Paso a la derecha", "icono": "derecha", "x": 1},
+      {"id": "entra-sal", "texto": "Entra y sal", "icono": "vaiven"}
+    ],
+    "giros": [
+      {"id": "pivota-i", "texto": "Pivota a la izquierda", "icono": "giro-i", "giro": -1, "peso": 2},
+      {"id": "pivota-d", "texto": "Pivota a la derecha", "icono": "giro-d", "giro": 1, "peso": 2},
+      {"id": "circulo-i", "texto": "Rodea hacia la izquierda", "icono": "circulo-i", "giro": -1},
+      {"id": "circulo-d", "texto": "Rodea hacia la derecha", "icono": "circulo-d", "giro": 1},
+      {"id": "rota", "texto": "Rota cadera y hombros", "icono": "rota", "peso": 2},
+      {"id": "entra-sal", "texto": "Entra y sal", "icono": "vaiven"}
+    ],
+    "mezcla": [
+      {"id": "adelante", "texto": "Paso adelante", "icono": "arriba", "y": 1},
+      {"id": "atras", "texto": "Paso atrás", "icono": "abajo", "y": -1},
+      {"id": "izquierda", "texto": "Paso a la izquierda", "icono": "izquierda", "x": -1},
+      {"id": "derecha", "texto": "Paso a la derecha", "icono": "derecha", "x": 1},
+      {"id": "entra-sal", "texto": "Entra y sal", "icono": "vaiven"},
+      {"id": "angulo", "texto": "Sal en diagonal y vuelve", "icono": "diagonal"},
+      {"id": "cambia", "texto": "Cambia de guardia", "icono": "cambio", "cambia": true, "peso": 2},
+      {"id": "pivota-i", "texto": "Pivota a la izquierda", "icono": "giro-i", "giro": -1},
+      {"id": "pivota-d", "texto": "Pivota a la derecha", "icono": "giro-d", "giro": 1},
+      {"id": "circulo-i", "texto": "Rodea hacia la izquierda", "icono": "circulo-i", "giro": -1},
+      {"id": "circulo-d", "texto": "Rodea hacia la derecha", "icono": "circulo-d", "giro": 1},
+      {"id": "rota", "texto": "Rota cadera y hombros", "icono": "rota"}
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><script type=module>
+import { PoseLandmarker } from "./pose/vision_bundle.mjs";
+const w={wasmLoaderPath:"./pose/vision_wasm_internal.js",wasmBinaryPath:"./pose/vision_wasm_internal.wasm"};
+const v=document.createElement("video");v.muted=true;v.src="rojo.mp4";
+await new Promise(r=>{v.onloadeddata=r;v.load()});const F=[];
+for(let i=0;i<50;i++){v.currentTime=i/15;await new Promise(r=>v.onseeked=r);F.push(await createImageBitmap(v))}
+const g=document.createElement("canvas").getContext("webgl2"),x=g.getExtension("WEBGL_debug_renderer_info");window.gpu=x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):"?";
+window.medir=async(m,d)=>{const t0=performance.now();const L=await PoseLandmarker.createFromOptions(w,{baseOptions:{modelAssetPath:m,delegate:d},runningMode:"VIDEO",numPoses:1});L.detectForVideo(F[0],1);const carga=performance.now()-t0;const T=[];let ok=0;
+for(let i=1;i<F.length;i++){const a=performance.now();const r=L.detectForVideo(F[i],1+i*33);T.push(performance.now()-a);ok+=r.landmarks.length>0}L.close();const u=T.slice(5).sort((a,b)=>a-b);return{m,d,carga:Math.round(carga),mediana:+u[u.length>>1].toFixed(1),p95:+u[Math.floor(u.length*.95)].toFixed(1),detectado:ok+"/"+(F.length-1)}};window.listo=1;
+</script>

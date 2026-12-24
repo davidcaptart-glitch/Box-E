@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Igual que la app: solo se conecta a su propio sitio -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Box-E · Entrena boxeo por asaltos, con voz y campana</title>
+<meta name="description" content="Box-E dirige tus asaltos de sombra, pies y saco con voz y campana. Juego de pies, cambio de guardia y giros. Sin cuenta y sin conexión.">
+<meta name="theme-color" content="#14171C">
+<meta property="og:title" content="Box-E · Entrena boxeo por asaltos">
+<meta property="og:description" content="Sombra, pies y saco, con voz y campana. Sin cuenta y sin conexión.">
+<meta property="og:image" content="https://davidcaptart-glitch.github.io/Box-E/icons/icon-512.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body class="no-js">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Box-E</a>
+    <nav aria-label="Secciones">
+      <a class="lnk" href="#que-hace">Qué hace</a>
+      <a class="lnk" href="#pies">Pies</a>
+      <a class="lnk" href="#tele">En la tele</a>
+      <a class="lnk" href="#preguntas">Preguntas</a>
+      <a class="btn small" href="#instalar">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="veb">Tu rincón de boxeo</span>
+    <h1>Suena la campana. <em class="s">Muévete.</em></h1>
+    <p class="lead">Box-E dirige tus asaltos de sombra, pies y saco con voz y campana. Deja el móvil apoyado y sigue sus órdenes.</p>
+    <div class="ctas">
+      <a class="btn" href="#instalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar Box-E</a>
+      <a class="btn ghost" href="../">Probarla en el navegador</a>
+    </div>
+    <div class="chips">
+      <span class="chip"><i></i>Sin cuenta ni registro</span>
+      <span class="chip"><i></i>Sin anuncios</span>
+      <span class="chip"><i></i>Funciona sin conexión</span>
+    </div>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="float f1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17c1.5-1.5 2-3 2-6a4 4 0 0 1 8 0c0 3 .5 4.5 2 6zM5 17h14M12 20v.01"/></svg></span><div>¡Campana!<small>Asalto 2 de 4</small></div></div>
+    <div class="float f3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></span><div>Diez segundos<small>Aguanta</small></div></div>
+    <div class="phone"><div class="screen"><div class="notch"></div>
+      <div class="demo"><div class="fila"><span>Asalto 2 de 4</span><span class="puntos"><i></i><i class="on"></i><i></i><i></i></span></div><div class="reloj">2:14</div><div class="orden"></div><div class="guardia"></div><div class="pausa">Pausa</div></div>
+    </div></div>
+  </div>
+</div>
+
+<section class="blk" id="que-hace">
+  <div class="wrap">
+    <div class="shead rv"><span class="veb">Qué hace</span><h2>Tú pegas. <em class="s">Ella lleva el tiempo.</em></h2>
+      <p>Asaltos, descansos, avisos y qué trabajar en cada uno. Pulsas una vez y no vuelves a tocar el móvil.</p></div>
+    <div class="grid">
+      <article class="card wide rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20l-4-4 4-4M3 16h13M17 12l4-4-4-4M21 8H8"/></svg></div><div><h3>Pies, guardia y giros</h3><p>Cada pocos segundos, una orden: muévete, cambia de guardia, pivota o rodea al rival. Nunca se repite la misma dos veces seguidas y siempre sabes qué pie va delante.</p></div></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></div><h3>Voz y campana</h3><p>Te avisa al empezar, a los diez segundos y al descansar. Tú eliges si habla mucho, poco o nada.</p></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M8 6h8v13a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM8 11h8"/></svg></div><h3>Saco</h3><p>Asaltos de técnica, ritmo y golpes fuertes, con descansos marcados.</p></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17c1.5-1.5 2-3 2-6a4 4 0 0 1 8 0c0 3 .5 4.5 2 6zM5 17h14M12 20v.01"/></svg></div><h3>Sombra</h3><p>Sesiones de 10 y 20 minutos, sin material. Con calentamiento y vuelta a la calma.</p></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg></div><h3>O a tu manera</h3><p>Tú pones los asaltos, la duración, el descanso y la intensidad.</p></article>
+      <article class="card wide rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6M12 19V5M19 19v-9"/></svg></div><div><h3>Tu historial</h3><p>Cada entreno queda guardado, con sus asaltos, cómo te fue y si tuviste molestias.</p></div></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div><h3>Sin conexión</h3><p>Una vez instalada, funciona en el garaje, en el parque o en modo avión.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="blk tight" id="pies">
+  <div class="wrap">
+    <div class="shead rv"><span class="veb">Juego de pies</span><h2>Reacciona, <em class="s">no memorices.</em></h2>
+      <p>Las órdenes cambian en cada asalto y te mantienen cerca del sitio donde empezaste. Oyes la orden y ves la flecha.</p></div>
+    <div class="figs">
+      <figure class="rv"><div data-icono="vaiven"></div><figcaption>Entra y sal</figcaption></figure>
+      <figure class="rv"><div data-icono="diagonal"></div><figcaption>Sal en diagonal</figcaption></figure>
+      <figure class="rv"><div data-icono="cambio"></div><figcaption>Cambia de guardia</figcaption></figure>
+      <figure class="rv"><div data-icono="giro-i"></div><figcaption>Pivota a la izquierda</figcaption></figure>
+      <figure class="rv"><div data-icono="giro-d"></div><figcaption>Pivota a la derecha</figcaption></figure>
+      <figure class="rv"><div data-icono="circulo-i"></div><figcaption>Rodea al rival</figcaption></figure>
+      <figure class="rv"><div data-icono="rota"></div><figcaption>Rota cadera y hombros</figcaption></figure>
+      <figure class="rv"><div data-icono="quieto"></div><figcaption>Quieto, en guardia</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="tele">
+  <div class="wrap sala">
+    <div class="tele rv" aria-hidden="true"><div class="fila"><span>Asalto 2 de 4</span><span class="puntos"><i></i><i class="on"></i><i></i><i></i></span></div><div class="reloj">2:14</div><div class="orden"></div></div>
+    <div class="shead rv"><span class="veb">Pantalla grande</span><h2>También <em class="s">en la tele.</em></h2>
+      <ul><li><b>Desde el ordenador:</b> abre la pantalla grande, llévala a la tele o al monitor y dirige el entreno desde ella.</li>
+      <li><b>Desde el móvil:</b> duplica su pantalla en la tele y ponlo en horizontal.</li></ul></div>
+  </div>
+</section>
+
+<section class="blk tight">
+  <div class="wrap"><div class="band rv"><div>
+    <h2>Tus datos se quedan <em>en tu móvil.</em></h2>
+    <p>Sin cuentas, sin anuncios y sin estadísticas de uso. Esta versión no usa la cámara ni el micrófono.</p>
+    <ul><li>Sin registro</li><li>Sin anuncios</li><li>Copia de seguridad cuando quieras</li></ul>
+    <p class="mas"><a href="../#privacidad">Leer la privacidad completa</a></p></div></div></div>
+</section>
+
+<section class="blk" id="instalar">
+  <div class="wrap install">
+    <div class="ibox rv">
+      <span class="veb">Descargar</span>
+      <h2>Llévate <span class="junto">Box-E</span> <em class="s">al rincón.</em></h2>
+      <p class="muted">Se instala gratis desde el navegador, sin pasar por ninguna tienda de apps. Tiene su icono en la pantalla de inicio y se actualiza sola.</p>
+      <div class="ctas">
+        <button class="btn" id="installBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar Box-E</button>
+        <a class="btn" id="openBtn" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>Abrir Box-E</a>
+      </div>
+      <p class="done" id="installed" role="status" hidden>✓ Box-E ya está instalada. Búscala entre tus apps.</p>
+    </div>
+    <div class="ibox rv">
+      <div class="seg" role="tablist" aria-label="Tu dispositivo">
+        <button role="tab" id="t-android" aria-controls="p-android" aria-selected="true">Android</button>
+        <button role="tab" id="t-iphone" aria-controls="p-iphone" aria-selected="false">iPhone</button>
+        <button role="tab" id="t-pc" aria-controls="p-pc" aria-selected="false">Ordenador</button>
+      </div>
+      <div class="pane" role="tabpanel" id="p-android" aria-labelledby="t-android"><ol>
+        <li><span>Abre <a href="../">Box-E</a> en <b>Chrome</b>.</span></li>
+        <li><span>Toca el menú <span class="kbd">⋮</span> de arriba a la derecha.</span></li>
+        <li><span>Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</span></li>
+        <li><span>Listo: ábrela desde su icono, la campana amarilla.</span></li>
+      </ol></div>
+      <div class="pane" role="tabpanel" id="p-iphone" aria-labelledby="t-iphone" hidden><ol>
+        <li><span>Abre <a href="../">Box-E</a> en <b>Safari</b>.</span></li>
+        <li><span>Toca el botón <b>Compartir</b> <span class="kbd">⬆︎</span>.</span></li>
+        <li><span>Baja y elige <b>Añadir a pantalla de inicio</b>.</span></li>
+        <li><span>Pulsa <b>Añadir</b> y ábrela desde su icono.</span></li>
+      </ol></div>
+      <div class="pane" role="tabpanel" id="p-pc" aria-labelledby="t-pc" hidden><ol>
+        <li><span>Abre <a href="../">Box-E</a> en <b>Chrome</b> o <b>Edge</b>.</span></li>
+        <li><span>Pulsa el icono de instalar, a la derecha de la dirección.</span></li>
+      </ol><div class="qr">
+        <img src="qr.svg" alt="Código QR para descargar Box-E en el móvil" width="140" height="140">
+        <p class="muted">¿La quieres en el móvil? <b>Escanea el código con la cámara.</b></p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk tight" id="preguntas">
+  <div class="wrap">
+    <div class="shead rv"><span class="veb">Preguntas</span><h2>Lo que <em class="s">suele preguntarse.</em></h2></div>
+    <div class="faq">
+      <details><summary>Nunca he boxeado. ¿Me sirve?</summary><p>Sirve para moverte y seguir los asaltos, y puedes empezar por una sesión corta y suave. No te enseña la técnica desde cero ni te corrige: para eso, lo mejor es un entrenador.</p></details>
+      <details><summary>¿Necesito saco o guantes?</summary><p>Para sombra y pies, no: basta con un poco de sitio libre. Si le das al saco, usa vendas y guantes.</p></details>
+      <details><summary>¿Cuenta mis golpes?</summary><p>No. Esta versión no usa la cámara. Contar golpes con un móvil de frente todavía falla demasiado como para fiarse.</p></details>
+      <details><summary>¿Funciona en cualquier móvil?</summary><p>Está hecha para navegadores actuales de Android y iPhone. Es una versión nueva: por ahora está probada en Chrome de ordenador y se está probando en móviles.</p></details>
+      <details><summary>¿Por qué no está en Google Play o en la App Store?</summary><p>Es una aplicación web: se instala desde el navegador, con su icono y a pantalla completa, y funciona sin conexión.</p></details>
+      <details><summary>¿Es segura para cualquiera?</summary><p>Son entrenos generales y no sustituyen a un profesional. Si tienes una enfermedad, una lesión o estás embarazada, <a href="../#salud">lee antes los avisos de salud</a>.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#">Box-E</a>
+  <span><a href="../#privacidad">Privacidad</a> · <a href="../#salud">Avisos de salud</a></span>
+  <a href="../">Abrir la app →</a>
+</div></footer>
+<script type="module" src="landing.js"></script>
+</body>
+</html>

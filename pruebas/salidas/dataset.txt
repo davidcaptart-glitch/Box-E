@@ -1,0 +1,25 @@
+aleatoria 80/20 (como el repo): 0.971
+por bloques de grabacion (5): media 0.931  min 0.928 [0.929 0.929 0.943 0.929 0.928]
+['idle', 'jab', 'cross', 'hook', 'uppercut', 'block_high']
+[[143   6   0   0   0   0]
+ [  1 139   0   2   5   3]
+ [  0   2  92   5   0   1]
+ [  0   2   4  94   0   0]
+ [  0   6   2   2  89   1]
+ [  0   3   3   0   0  94]]
+9 puntos tren superior + z : 0.931 min 0.900
+9 puntos SIN z : 0.936 min 0.914
+9 puntos sin z ni visibilidad : 0.930 min 0.886
+visibilidad media munecas 0.98
+visibilidad media caderas 0.71
+visibilidad media rodillas 0.06
+visibilidad media tobillos 0.02
+visibilidad media pies 0.02
+jab brazo mas rapido (indice 15/16): [ 46 104] fotogramas con movimiento: mediana 8.0 p10 3.0
+   codo max mediana 139  recorrido mediana 46
+cross brazo mas rapido (indice 15/16): [65 35] fotogramas con movimiento: mediana 8.0 p10 5.0
+   codo max mediana 141  recorrido mediana 53
+hook brazo mas rapido (indice 15/16): [55 45] fotogramas con movimiento: mediana 9.0 p10 4.0
+   codo max mediana 153  recorrido mediana 68
+uppercut brazo mas rapido (indice 15/16): [55 45] fotogramas con movimiento: mediana 6.0 p10 3.0
+   codo max mediana 135  recorrido mediana 38

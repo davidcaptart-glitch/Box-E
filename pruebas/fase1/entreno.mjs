@@ -1,0 +1,28 @@
+import { montar, entrar, db, S } from "./base.mjs";
+const m = await montar(4511, { reducedMotion: "reduce" }), { t, ctx } = m, p = await ctx.newPage(), cap = n => p.screenshot({ path: `${S}/cap/${n}.png` });
+p.on("dialog", d => d.accept());
+await p.clock.install({ time: new Date("2026-12-24T18:00:00") });
+await p.goto(m.url); await cap("01-alta"); await p.click("text=Entendido"); await p.waitForSelector("text=Para empezar"); await cap("02-hoy");
+for (const [h, n] of [["lista/pies", "03-pies"], ["sesion/guardia-16", "04-sesion"], ["libre/pies", "05-libre"], ["ajustes", "06-ajustes"], ["tele", "07-tele"], ["progreso", "08-progreso0"]]) { await p.goto(m.url + "#" + h); await p.clock.runFor(400); await cap(n); t("no se sale a lo ancho: " + h, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
+await p.goto(m.url + "#sesion/pies-25"); await p.click("text=Empezar"); await p.waitForSelector(".cu-reloj");
+await p.clock.runFor(2000); t("preparación", (await p.textContent("#cuadro h1")) === "Prepárate"); await cap("10-preparate");
+await p.clock.runFor(10000); await cap("11-calentamiento"); t("calienta", (await p.textContent("#cuadro h1")) === "Calentamiento");
+await p.clock.runFor(240000 + 20000); t("asalto 1", (await p.textContent("#cuadro h1")) === "Asalto 1 de 5"); await cap("12-asalto-pies");
+const r0 = await p.textContent(".cu-reloj"); await p.click("text=Pausa"); await p.clock.runFor(60000); t("en pausa el reloj no corre", (await p.textContent(".cu-reloj")) === r0); await cap("13-pausa");
+await p.keyboard.press("Space"); await p.clock.runFor(1000); t("espacio reanuda", (await p.textContent(".cu-reloj")) !== r0);
+await p.clock.runFor(160000); await cap("14-descanso"); t("descanso", (await p.textContent("#cuadro h1")) === "Descanso");
+await p.clock.runFor(60000 + 30000); await cap("15-guardia"); 
+const guardaba = await p.textContent(".cu-reloj"); await p.reload(); await p.waitForSelector(".cu-reloj"); t("recargar: queda en pausa", (await p.textContent("#cuadro")).includes("En pausa"));
+await p.goto(m.url + "#hoy"); await p.waitForSelector("text=¿Seguimos donde lo dejaste?"); await cap("16-medias"); await p.click("text=Seguir"); await p.waitForSelector(".cu-reloj");
+const seg = x => { const [a, b] = x.split(":"); return a * 60 + +b; }, dif = seg(await p.textContent(".cu-reloj")) - seg(guardaba); t("se pierden 6 s como mucho", dif >= -1 && dif <= 6, dif);
+await p.clock.runFor(500); await p.keyboard.press("ArrowRight"); t("saltar", (await p.textContent("#cuadro h1")) === "Descanso");
+await p.setViewportSize({ width: 844, height: 390 }); await p.clock.runFor(60000 + 25000); await cap("17-ancho"); await p.setViewportSize({ width: 390, height: 844 });
+await p.setViewportSize({ width: 320, height: 568 }); await p.clock.runFor(300); await cap("18-pequeno");
+t("en móvil pequeño cabe todo", await p.evaluate(() => { const c = document.getElementById("cuadro"); return c.scrollHeight <= c.clientHeight + 1 && c.scrollWidth <= c.clientWidth + 1; }));
+await p.setViewportSize({ width: 390, height: 844 });
+await p.clock.runFor(20 * 60000); await p.waitForSelector("text=¿Cómo ha ido?"); await cap("19-informe");
+await p.click("text=Duro"); await p.check("[data-molestias]"); await p.clock.runFor(500);
+let d = await db(p); t("guardada y sin borrador", d.sesiones.length === 1 && !d.borrador && d.sesiones[0].sensacion === "duro" && d.sesiones[0].molestias, JSON.stringify(d));
+console.log(JSON.stringify(d.sesiones[0].asaltos.map(a => [a.n, a.segundos, a.completo]))); console.log((await p.evaluate(() => __voz.map(x => x[1]))).slice(0, 14).join(" / "));
+await p.goto(m.url + "#progreso"); await p.click("summary"); await p.clock.runFor(400); await cap("20-progreso"); await p.goto(m.url + "#hoy"); await p.clock.runFor(400); await cap("21-hoy-despues");
+await m.fin();
