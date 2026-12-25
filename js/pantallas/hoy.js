@@ -7,7 +7,7 @@ import { DISCIPLINAS, semana } from "../datos/estado.js";
 import { lunesDe } from "../datos/fechas.js";
 import { consejo } from "../datos/suite.js";
 import { reloj, gestosDe } from "./cuadro.js";
-import { figura } from "./figura.js";
+import { muestra } from "./figura.js";
 import { A, esc, hoy, fechaLarga, minutos, cuantos, conRaton, guardarEstado, pantalla } from "../comun.js";
 
 const DETALLE = { sombra: "Técnica y combinaciones, sin material", pies: "Pasos, cambio de guardia, pivotes y giros", saco: "Asaltos con campana y ritmo" };
@@ -50,7 +50,7 @@ export function vSesion(id) {
   return `<header class="cab"><p class="fecha"><a href="#lista/${s.disciplina}">← ${DISCIPLINAS[s.disciplina]}</a></p><h1>${esc(s.nombre)}</h1><p class="sub">${resumenDe(s)}</p></header>
     <button class="btn principal" data-acc="empezar" data-id="${s.id}">Empezar</button>
     ${guiada ? `<p class="nota">En los asaltos de pies, guardia y giros, la voz y la pantalla te dicen qué hacer cada pocos segundos. Cambian cada vez. Empiezas con ${A.estado.config.guardia === "izquierda" ? "la izquierda" : "la derecha"} delante.</p>` : ""}
-    ${gestos.length ? `<section class="ficha"><h2>Lo que vas a hacer</h2>${figura(gestos, A.estado.config.guardia, { lista: true })}<p class="rotulo" data-rotulo></p><a class="btn texto" href="#tecnica">Ver cada movimiento</a></section>` : ""}
+    ${gestos.length ? `<section class="ficha"><h2>Lo que vas a hacer</h2>${muestra(gestos, A.estado.config.guardia, { lista: true })}<p class="rotulo" data-rotulo></p><a class="btn texto" href="#tecnica">Ver cada movimiento</a></section>` : ""}
     <section class="tarjeta">${tramosHTML(s)}</section>${botonTele()}`;
 }
 

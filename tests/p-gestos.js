@@ -1,5 +1,8 @@
 // Que cada gesto vaya hacia donde dice, en las dos guardias, y que el cuerpo sea posible.
 import * as G from "../js/boxeo/gestos.js";
+import { VIDEOS } from "../js/pantallas/figura.js";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+const licencias = readFileSync(new URL("../LICENCIAS.txt", import.meta.url), "utf8");
 export default ({ t, cat }) => {
   const dist = (a, b) => Math.hypot(...a.map((x, i) => x - b[i])), GU = ["izquierda", "derecha"];
   const ordenes = [...new Set(Object.values(cat.ordenes).flat().map(o => o.id))];
@@ -8,6 +11,7 @@ export default ({ t, cat }) => {
   const dichos = Object.values(cat.consejos).flat().filter(c => c.gestos);
   t("los gestos de los consejos existen", dichos.length > 12 && dichos.every(c => c.gestos.every(g => G.GESTOS[g])));
   t("los 7 golpes salen en algún asalto", G.GOLPES_ID.every(g => dichos.some(c => c.gestos.includes(g))));
+  t("cada vídeo tiene su gesto, su archivo y su crédito", Object.keys(VIDEOS).length === 5 && Object.keys(VIDEOS).every(v => G.GESTOS[v] && existsSync(new URL(`../videos/${v}.mp4`, import.meta.url)) && licencias.includes(`${v}.mp4`)) && readdirSync(new URL("../videos", import.meta.url)).length === 5);
   t("todos con nombre y explicación", [...G.ORDENES, ...G.GOLPES_ID].every(i => G.GESTOS[i]?.[1]?.length > 20) && Object.keys(G.GESTOS).length === 20);
   t("espejo de espejo", JSON.stringify(G.espejo(G.enGuardia("derecha"))) === JSON.stringify(G.enGuardia("izquierda")));
   const fin = (id, g) => G.gesto(id, g).claves.at(-1).p, medio = p => [(p.lx + p.rx) / 2, (p.lz + p.rz) / 2];

@@ -3,7 +3,7 @@
 import * as M from "../motor/linea.js";
 import { titulo, objetivo, textoOrden } from "../motor/guion.js";
 import { icono, pies } from "./iconos.js";
-import { figura, animar } from "./figura.js";
+import { figura, muestra as conVideo, animar } from "./figura.js";
 
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const reloj = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -43,7 +43,7 @@ export const cuadro = f => `
   <div class="cu-barra"><i></i></div>
   <div class="cu-centro">${f.pausa ? `<p class="cu-grande">En pausa</p>${f.motivo ? `<p class="cu-nota">${esc(f.motivo)}</p>` : ""}`
     : f.orden ? `<div class="cu-orden">${figura(f.gestos, f.desde)}<div class="cu-que">${icono(f.orden.icono)}<p class="cu-grande">${esc(f.orden.texto)}</p></div></div>`
-    : f.gestos.length ? `<div class="cu-orden">${figura(f.gestos, f.desde, { lista: f.lista })}${f.lista ? `<p class="cu-grande" data-rotulo></p>` : `<p class="cu-grande">${esc(f.consejo)}</p>`}${f.lista ? `<p class="cu-nota">${esc(f.consejo)}</p>` : ""}</div>`
+    : f.gestos.length ? `<div class="cu-orden">${f.lista ? conVideo(f.gestos, f.desde, { lista: true }) : figura(f.gestos, f.desde)}${f.lista ? `<p class="cu-grande" data-rotulo></p>` : `<p class="cu-grande">${esc(f.consejo)}</p>`}${f.lista ? `<p class="cu-nota">${esc(f.consejo)}</p>` : ""}</div>`
     : `${f.objetivo ? `<p class="cu-grande">${esc(f.objetivo)}</p>` : ""}${f.consejo ? `<p class="cu-nota">${esc(f.consejo)}</p>` : ""}`}</div>
   <div class="cu-abajo">${f.guardia ? `${pies(f.guardia)}<p>${f.guardia === "izquierda" ? "Izquierda" : "Derecha"} delante</p>` : `<p><small>Después</small>${esc(f.siguiente)}</p>`}</div>`;
 

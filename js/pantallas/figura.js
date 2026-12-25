@@ -6,13 +6,17 @@ import { gesto, postura, cuerpo, nombreGesto, GESTOS, RIVAL } from "../boxeo/ges
 const CLARO = "#FFFFFF", LEJOS = "#A3ABB6", FONDO = "#14171C", AMBAR = "#FFC247", TENUE = "#4A515B";
 /* Dos cámaras: los pies, desde detrás y algo por encima; los golpes, desde el lado del pecho, para ver el brazo entero. */
 const G = Math.PI / 180, CAMARA = { pies: [-20 * G, 27 * G], golpe: [58 * G, 12 * G] }, PAUSA = .5, CUADRO = 1000 / 30;
+/* Movimientos con vídeo real, grabados con la izquierda delante: [segundos, el instante que mejor lo explica]. El resto, solo animación. */
+export const VIDEOS = { jab: [1.04, .62], directo: [1.52, .66], gancho: [1.24, .62], "uppercut-atras": [1, .6], quieto: [1.28, .6] };
 const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Qué gesto toca en el segundo t de una serie, y por dónde va. */
-export function enSerie(ids, guardia, t, lista) {
-  const g = ids.map(id => gesto(id, guardia)), veces = lista && ids.length > 1 && ids.length < 7 ? 2 : 1, total = g.reduce((a, x) => a + x.dura * veces, 0) + (lista || !g.at(-1).vuelve ? 0 : PAUSA);   // lo que no vuelve ya se desvanece: sin hueco en negro
+export function enSerie(ids, guardia, t, lista, video = false) {
+  const g = ids.map(id => gesto(id, guardia)), base = lista && ids.length > 1 && ids.length < 7 ? 2 : 1,
+    veces = g.map((x, i) => (lista && video && VIDEOS[ids[i]] ? Math.max(base, Math.ceil(2 * VIDEOS[ids[i]][0] / x.dura)) : base)),   // que el vídeo quepa dos veces
+    total = g.reduce((a, x, i) => a + x.dura * veces[i], 0) + (lista || !g.at(-1).vuelve ? 0 : PAUSA);   // lo que no vuelve ya se desvanece: sin hueco en negro
   let r = t % total;
-  for (let i = 0; i < g.length; i++) { if (r < g[i].dura * veces) return { id: ids[i], g: g[i], t: r % g[i].dura }; r -= g[i].dura * veces; }
+  for (let i = 0; i < g.length; i++) { if (r < g[i].dura * veces[i]) return { id: ids[i], g: g[i], t: r % g[i].dura }; r -= g[i].dura * veces[i]; }
   return { id: ids.at(-1), g: g.at(-1), t: g.at(-1).dura };
 }
 /** El momento que mejor lo explica, para la imagen fija: a mitad de recorrido o con el golpe estirado. */
@@ -32,7 +36,7 @@ function sitio(g) {
   return sitios.get(g);
 }
 function pintar(cv, serie) {
-  const W = cv.clientWidth, h = cv.clientHeight, w = Math.min(W, h * 1.55), dpr = Math.min(2, devicePixelRatio || 1);
+  const W = cv.clientWidth, h = cv.clientHeight, alto = h > W * 1.05, w = Math.min(W, h * 1.55), dpr = Math.min(2, devicePixelRatio || 1);
   if (!W || !h) return;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(h * dpr); }
   const x = cv.getContext("2d"), { g, t } = serie, { p, mueven } = postura(g, t), c = cuerpo(p), lado = cv.dataset.guardia === "derecha" ? -1 : 1;
@@ -42,7 +46,8 @@ function pintar(cv, serie) {
 
   /* --- Figura --- */
   const [AZ, EL] = g.mano ? CAMARA.golpe : CAMARA.pies;
-  const ancho = w * .66, k = Math.min(h / 206, ancho / 175), cx = ancho / 2, cy = h * (g.mano ? .535 : .5), sa = Math.sin(AZ) * lado, ca = Math.cos(AZ), se = Math.sin(EL), ce = Math.cos(EL);
+  // En un hueco más alto que ancho, los pies van debajo de la figura en vez de al lado
+  const ancho = alto ? w : w * .66, hf = alto ? h * .64 : h, k = Math.min(hf / 206, ancho / 165), cx = ancho / 2, cy = hf * (g.mano ? .535 : .5), sa = Math.sin(AZ) * lado, ca = Math.cos(AZ), se = Math.sin(EL), ce = Math.cos(EL);
   const ver = q => { const a = q[0], b = q[1] - 82, z = q[2]; return [cx + (a * ca + z * sa) * k, cy - (-a * sa * se + b * ce + z * ca * se) * k, -a * sa * ce - b * se + z * ca * ce]; };
   x.strokeStyle = TENUE; x.lineWidth = 1.5; x.beginPath();   // el suelo
   for (let i = 0; i <= 40; i++) { const a = i * Math.PI / 20, s = ver([Math.cos(a) * 62, 0, Math.sin(a) * 62]); i ? x.lineTo(s[0], s[1]) : x.moveTo(s[0], s[1]); }
@@ -64,7 +69,7 @@ function pintar(cv, serie) {
   piezas.sort((a, b) => b[0] - a[0]).forEach(q => q[1]());
 
   /* --- Pies desde arriba --- */
-  const [mx, mz, bw, bh] = sitio(g), e = Math.min(w * .32 / bw, h * .86 / bh, h / 125), en = (a, z) => [w * .82 + (a - mx) * e, h * .5 - (z - mz) * e];
+  const [mx, mz, bw, bh] = sitio(g), e = alto ? Math.min(w * .9 / bw, h * .3 / bh, h / 300) : Math.min(w * .32 / bw, h * .86 / bh, h / 125), px0 = alto ? w / 2 : w * .82, py0 = alto ? h * .82 : h * .5, en = (a, z) => [px0 + (a - mx) * e, py0 - (z - mz) * e];
   const huella = (px, pz, a, relleno, trazo) => { const [u, v] = en(px, pz); x.save(); x.translate(u, v); x.rotate(a * Math.PI / 180); x.beginPath(); x.roundRect(-6 * e, -14 * e, 12 * e, 28 * e, 6 * e); if (relleno) { x.fillStyle = relleno; x.fill(); } if (trazo) { x.strokeStyle = trazo; x.lineWidth = 1.5; x.setLineDash([3, 4]); x.stroke(); } x.restore(); };
   const ini = g.claves[0].p;
   for (const s of "lr") {
@@ -85,22 +90,39 @@ function cuadroSiguiente(ahora) {
   marcha = requestAnimationFrame(cuadroSiguiente);
   if (ahora - ultimo < CUADRO - 4) return;
   ultimo = ahora;
-  for (const [cv, desde] of vivas) { const r = cv.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) dibujar(cv, Math.max(0, ahora - desde) / 1000); }
+  for (const [cv, desde] of vivas) { const r = cv.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) dibujar(cv, Math.max(0, ahora - desde) / 1000); else filmar(cv, null); }
+}
+/** Enseña el vídeo de ese gesto y para los demás. Sin gesto, los para todos. */
+function filmar(cv, id) {
+  for (const v of cv.parentElement?.querySelectorAll(":scope > video") ?? []) {
+    const toca = v.dataset.video === id;
+    if (toca && v.hidden) { v.hidden = false; if (v.readyState) v.currentTime = 0; }
+    if (toca && quieto()) { v.pause(); const m = VIDEOS[id][1]; if (v.readyState && Math.abs(v.currentTime - m) > .05 && !v.seeking) v.currentTime = m; }
+    else if (toca && v.paused) v.play().catch(() => {});
+    else if (!toca) { if (!v.paused) v.pause(); if (id) v.hidden = true; }
+  }
 }
 function dibujar(cv, seg) {
   const ids = cv.dataset.gesto.split(" ").filter(id => GESTOS[id]), lista = cv.dataset.lista !== undefined;
   if (!ids.length) return;
-  let s = enSerie(ids, cv.dataset.guardia, seg, lista);
+  let s = enSerie(ids, cv.dataset.guardia, seg, lista, !!cv.closest(".muestra"));
   if (quieto()) { const id = lista ? ids[Math.floor(seg / 4) % ids.length] : ids[0], g = gesto(id, cv.dataset.guardia); s = { id, g, t: momento(g) }; }   // sin movimiento: una imagen por gesto
+  filmar(cv, s.id);
   pintar(cv, s);
-  const rot = cv.nextElementSibling;
+  const rot = (cv.closest(".muestra") ?? cv).nextElementSibling;
   if (lista && rot?.dataset.rotulo !== undefined && rot.textContent !== nombreGesto(s.id)) rot.textContent = nombreGesto(s.id);
 }
 /** Pone en marcha las figuras nuevas que haya dentro de un elemento. */
 export function animar(raiz = document) {
-  for (const cv of raiz.querySelectorAll("canvas[data-gesto]")) if (!vivas.has(cv)) vivas.set(cv, performance.now());
+  for (const cv of raiz.querySelectorAll("canvas[data-gesto]")) if (!vivas.has(cv)) {
+    vivas.set(cv, performance.now());
+    for (const v of cv.parentElement.querySelectorAll(":scope > video")) v.onerror = () => v.remove();   // sin vídeo queda la animación
+  }
   if (!marcha && vivas.size) marcha = requestAnimationFrame(cuadroSiguiente);
 }
 export const figura = (ids, guardia, { lista = false, clase = "" } = {}) => { const n = [].concat(ids);
   return `<canvas class="figura ${clase}" data-gesto="${n.join(" ")}" data-guardia="${guardia}" ${lista ? "data-lista" : ""} role="img" aria-label="${n.length > 3 ? "Muestra de los movimientos" : `Muestra: ${n.map(nombreGesto).join(", ")}`}"></canvas>`; };
+/** La figura y, si lo hay, el vídeo al lado. Para mirar con calma: antes de empezar y en los descansos. */
+export const muestra = (ids, guardia, op) => { const n = [].concat(ids), con = n.filter(id => VIDEOS[id]);
+  return con.length ? `<div class="muestra ${guardia}">${con.map(id => `<video data-video="${id}" src="videos/${id}.mp4" muted loop playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true" ${n[0] === id ? "" : "hidden"}></video>`).join("")}${figura(n, guardia, op)}</div>` : figura(n, guardia, op); };
 export { pintar as pintarFijo, momento };

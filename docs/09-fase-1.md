@@ -31,7 +31,7 @@ No sabe si lo haces bien: sin cámara solo dirige.
 
 ## Animaciones
 
-Son dibujos propios, sin vídeos. Una figura hace el movimiento y, a su derecha, se ven los pies desde arriba. En ámbar, lo que se mueve.
+Son dibujos propios. Una figura hace el movimiento y, a su derecha, se ven los pies desde arriba. En ámbar, lo que se mueve.
 
 - **Pies:** la figura se ve por detrás, para que su izquierda sea la tuya.
 - **Golpes:** se ve de lado, para distinguir el brazo. Son jab, directo, gancho, gancho de atrás, uppercut, uppercut de atrás y jab al cuerpo.
@@ -39,6 +39,17 @@ Son dibujos propios, sin vídeos. Una figura hace el movimiento y, a su derecha,
 - Si el sistema pide menos movimiento, se ve una imagen fija de cada gesto.
 
 Los movimientos están en `js/boxeo/gestos.js` como posturas en 3D. Las pruebas comprueban que cada uno vaya hacia su lado, que salga el pie correcto, que los pies no se crucen y que brazos y piernas no se estiren más de lo posible. Eso no garantiza que la técnica sea buena.
+
+### Vídeos
+
+Jab, directo, gancho, uppercut de atrás y quieto en guardia tienen además un vídeo real. Se ve junto a la animación en «Cómo se hace», antes de empezar y en los descansos, también en la pantalla grande. Durante el asalto sale solo la animación, porque los gestos cambian muy rápido.
+
+- Los cinco salen de un mismo clip de Pexels, a cámara lenta. Pesan 0,3 MB en total y funcionan sin conexión. El crédito está en `LICENCIAS.txt`.
+- La persona está de frente y con la izquierda delante. Con la derecha delante, el vídeo se invierte.
+- Se descartó otro clip (Pexels 7187515) para los pasos adelante y atrás: salta con los dos pies a la vez y golpea, y eso no es lo que explica la app.
+- No se encontraron vídeos libres claros de los otros 15 movimientos.
+
+Para añadir uno: `videos/<gesto>.mp4`, su línea en `VIDEOS` (`js/pantallas/figura.js`), en `SHELL` (`sw.js`) y en `LICENCIAS.txt`.
 
 No hay animaciones de esquivas ni bloqueos: en los asaltos de defensa solo hay texto en esos consejos.
 
@@ -91,6 +102,7 @@ PW=/ruta/a/la/carpeta node pruebas/fase1/pantalla-grande.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/iconos-y-pestanas.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/landing.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/movimientos.mjs
+PW=/ruta/a/la/carpeta node pruebas/fase1/videos.mjs
 PW=/ruta/a/la/carpeta node pruebas/fase1/veinte-minutos.mjs
 ```
 
@@ -102,13 +114,14 @@ La última tarda 20 minutos: hace una sesión entera en tiempo real y sin conexi
 
 | Prueba | Resultado |
 |---|---|
-| Motor, datos y empaquetado | 217 comprobaciones, 0 fallos |
+| Motor, datos y empaquetado | 225 comprobaciones, 0 fallos |
 | Entreno: pausa, recarga a medias, salto, informe, pantalla de 320 px | 18 de 18 |
 | Datos: sin conexión, copia, copia dañada, restaurar | 11 de 11 |
 | Pantalla grande: elegir, pausar, taparla, cerrarla | 12 de 12 |
 | Dos pestañas abiertas a la vez | 2 de 2 |
 | Landing: descargar, pestañas, móvil de 320 px, sin conexión | 13 de 13 |
 | Animaciones: se mueven, caben de 320 a 1920 px, movimiento reducido | 18 de 18 |
+| Vídeos: van con su gesto, caben, se invierten, sin conexión | 18 de 18 |
 | 20 minutos reales y sin conexión | 0,03 s de diferencia al final |
 
 La sesión de 20 minutos se hizo antes de añadir las animaciones y de los últimos retoques en la pantalla grande. No cambiaron cómo se mide el tiempo.
@@ -128,4 +141,4 @@ En un Android y en un iPhone, instalada desde <https://davidcaptart-glitch.githu
 5. Con música de otra app: ¿se oye la campana?
 6. ¿Van fluidas las animaciones y cuánta batería gastan?
 
-Y que un entrenador revise los 20 movimientos.
+Y que un entrenador revise los 20 movimientos y los 5 vídeos.

@@ -1,5 +1,7 @@
 Box-E incluye material de terceros:
 
+Vídeos: videos/jab.mp4, directo.mp4, gancho.mp4, uppercut-atras.mp4 y quieto.mp4. Son trozos recortados y sin sonido de «Man Training», de Pavel Danilyuk, en Pexels (https://www.pexels.com/video/man-training-6296160/), con la licencia de Pexels (https://www.pexels.com/license/). Ni el autor ni quien aparece avalan Box-E.
+
 Letras: Geist (fonts/geist.woff2) e Instrument Serif (fonts/instrument-serif-italica.woff2), de Google Fonts, sin cambios.
 
 Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
